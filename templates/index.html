@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transmission Line Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+
+<body>
+
+<!-- HOME PAGE -->
+<div id="homePage" class="container">
+    <h1> Transmission Line Analyzer</h1>
+    <p>By A Subashree 107124016 
+          Vivitha V 107124138
+          Suganya L 107124114
+    </p>
+
+    <button class="start" onclick="goToInput()">Start Analysis</button>
+</div>
+
+
+<!-- INPUT PAGE -->
+<form id="inputPage" class="container" style="display:none;" action="/calculate" method="POST">
+
+    <h2>Enter System Parameters
+    </h2>
+
+    <!-- LINE BASICS -->
+    <input type="number"
+       id="length"
+       name="length"
+       placeholder="Line Length (km)"
+       step="any"
+       oninput="validateLength()" required>
+
+    <div id="lengthAlert" class="alert-box" style="display:none;"></div>
+
+    <div id="modelSuggestion" class="suggest-box" style="display:none;"></div>
+
+    <!-- ELECTRICAL -->
+    <h3> Electrical Parameters</h3>
+
+    
+    <div class="input-row">
+    <input type="number" id="power" name="power" placeholder="Power" step="any" oninput="validatePower()" required>
+
+    <select name="powerUnit">
+        <option>W</option>
+        <option>kW</option>
+        <option>MW</option>
+    </select>
+    </div>
+
+    <div id="powerAlert" class="alert-box" style="display:none;">
+         Power must be greater than 0
+    </div>
+
+    <div class="input-row">
+
+    <input type="number"
+           id="voltage"
+           name="voltage"
+           step="any"
+           placeholder="Voltage"
+           oninput="validateVoltage()" required>
+
+    <select id="voltageUnit" name="voltageUnit" onchange="validateVoltage()">
+        <option>kV</option>
+        <option>V</option>
+    </select>
+
+    </div>
+
+    <div id="voltageAlert" class="alert-box" style="display:none;"></div>
+
+    <div id="voltageSuggest" class="suggest-box" style="display:none;"></div>
+
+    <div class="input-row">
+
+    <input type="number"
+           id="pf"
+              name="pf"
+           placeholder="Power Factor"
+           step="any"
+           oninput="validatePF()" required>
+
+    <select id="pfType" name="pfType">
+        <option>Lagging</option>
+        <option>Leading</option>    
+    </select>
+
+    </div>
+
+    <div id="pfAlert" class="alert-box" style="display:none;"></div>
+
+    <select name="frequency">
+        <option value="" disabled selected>Select frequency</option>
+        <option value="50">50 Hz</option>
+        <option value="60">60 Hz</option>
+    </select>
+
+    <!-- SYSTEM -->
+    <h3> System Type</h3>
+
+<select id="systemType" name="systemType" onchange="toggleSpacing()">
+    <option>Symmetrical</option>
+    <option>Unsymmetrical</option>
+</select>
+
+<!-- Symmetrical -->
+<div id="symSpacing">
+
+    <input type="number"
+           id="spacing"
+            name="spacing"
+            step="any"
+           placeholder="Enter Spacing D (m)"
+           oninput="validateSpacing()">
+
+    <div id="spacingAlert" class="alert-box" style="display:none;"></div>
+
+</div>
+
+<!-- Unsymmetrical -->
+<div id="unsymSpacing" style="display:none;">
+
+    <input type="number"
+           id="dab"
+            name="dab"
+            step="any"
+           placeholder="Enter Dab (m)"
+           oninput="validateUnsym('dab','dabAlert','Dab')">
+    <div id="dabAlert" class="alert-box" style="display:none;"></div>
+
+    <input type="number"
+           id="dbc"
+            name="dbc"
+            step="any"
+           placeholder="Enter Dbc (m)"
+           oninput="validateUnsym('dbc','dbcAlert','Dbc')">
+    <div id="dbcAlert" class="alert-box" style="display:none;"></div>
+
+    <input type="number"
+           id="dca"
+            name="dca"
+            step="any"
+           placeholder="Enter Dca (m)"
+           oninput="validateUnsym('dca','dcaAlert','Dca')">
+    <div id="dcaAlert" class="alert-box" style="display:none;"></div>
+
+    </div>
+    
+
+    <!-- BUNDLING -->
+    <h3> Bundling</h3>
+
+    <select id="bundleCount" name="bundleCount" onchange="toggleBundle()">
+        <option value="" disabled selected>Select Number of sub conductors</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+    </select>
+
+    <div id="bundleSpacingDiv" style="display:none;">
+        <input type="number" name="bundleSpacing" placeholder="Bundle Spacing (m)" step="any" >
+    </div>
+
+    <!-- CONDUCTOR DETAILS -->
+    <h3> Conductor Details</h3>
+
+    <select id="strands" name="strands">
+    <option value="" disabled selected>Select Number of Strands</option>
+    <option value="7">7</option>
+    <option value="19">19</option>
+    <option value="37">37</option>
+    <option value="61">61</option>
+    <option value="91">91</option>
+    </select>
+
+    <div class="input-row">
+
+    <input type="number"
+           id="diameter"
+           name="diameter"
+           placeholder="Enter Diameter in mm"
+           step="any"
+           oninput="validateDiameter()" required>
+
+    
+
+    </div>
+
+    <div id="diameterAlert" class="alert-box" style="display:none;"></div>
+
+
+
+    <div class="input-row">
+
+    <input type="number"
+           id="resistance"
+            name="resistance"
+           placeholder="Enter Resistance in ohm/km"
+           step="0.0001"
+           oninput="validateResistance()" required>
+
+    
+
+    </div>
+
+    <div id="resistanceAlert" class="alert-box" style="display:none;"></div>
+
+    <!-- MODEL -->
+    <h3> Line Model</h3>
+
+    <select name="lineModel">
+        <option value="" disabled selected>Select model</option>
+        <option>Short Line</option>
+        <option>Nominal Pi</option>
+        <option>Distributed</option>
+    </select>
+
+    <br><br>
+
+    <div class="btn-row">
+    <button type="button" onclick="goToHome()">⬅ Back</button>
+    <button type="submit">Calculate</button>
+    </div>
+
+</form>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

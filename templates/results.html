@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transmission Line Results</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,#0f172a,#1e3a8a);
+    min-height:100vh;
+    padding:30px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    background:white;
+    border-radius:18px;
+    padding:35px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+
+h1{
+    text-align:center;
+    color:#1e3a8a;
+    margin-bottom:30px;
+    font-size:34px;
+}
+
+.section-title{
+    margin-top:35px;
+    margin-bottom:18px;
+    color:#111827;
+    border-left:6px solid #2563eb;
+    padding-left:12px;
+    font-size:24px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:18px;
+}
+
+.card{
+    background:#f8fafc;
+    border-radius:14px;
+    padding:20px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.08);
+    transition:0.3s ease;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.label{
+    font-size:15px;
+    color:#64748b;
+    margin-bottom:10px;
+}
+
+.value{
+    font-size:24px;
+    font-weight:bold;
+    color:#0f172a;
+}
+
+.unit{
+    font-size:14px;
+    color:#2563eb;
+    margin-left:4px;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:35px;
+    padding:14px 24px;
+    background:#1e3a8a;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#1d4ed8;
+    cursor: pointer;
+}
+
+.center{
+    text-align:center;
+}
+
+@media(max-width:700px){
+    h1{
+        font-size:28px;
+    }
+
+    .value{
+        font-size:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1> Transmission Line Results</h1>
+
+<!-- LINE PARAMETERS -->
+<h2 class="section-title">Line Parameters</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="label">Inductance / km</div>
+<div class="value">{{ L_per_km }} <span class="unit">H/km</span></div>
+</div>
+
+<div class="card">
+<div class="label">Capacitance / km</div>
+<div class="value">{{ C_per_km }} <span class="unit">F/km</span></div>
+</div>
+
+<div class="card">
+<div class="label">Resistance</div>
+<div class="value">{{ R_total }} <span class="unit">Ω</span></div>
+</div>
+
+<div class="card">
+<div class="label">Inductive Reactance</div>
+<div class="value">{{ X_L }} <span class="unit">Ω</span></div>
+</div>
+
+<div class="card">
+<div class="label">Capacitive Reactance</div>
+<div class="value">{{ X_C }} <span class="unit">Ω</span></div>
+</div>
+
+</div>
+
+<!-- ABCD -->
+<h2 class="section-title">ABCD Parameters</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="label">A</div>
+<div class="value">{{ A }}</div>
+</div>
+
+<div class="card">
+<div class="label">B</div>
+<div class="value">{{ B }}</div>
+</div>
+
+<div class="card">
+<div class="label">C</div>
+<div class="value">{{ C }}</div>
+</div>
+
+<div class="card">
+<div class="label">D</div>
+<div class="value">{{ D }}</div>
+</div>
+
+</div>
+
+<!-- PERFORMANCE -->
+<h2 class="section-title">Performance</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="label">Sending Voltage</div>
+<div class="value">{{ Vs_kV }} <span class="unit">kV</span></div>
+</div>
+
+<div class="card">
+<div class="label">Sending Current</div>
+<div class="value">{{ Is_mag }} <span class="unit">A</span></div>
+</div>
+
+<div class="card">
+<div class="label">Receiving Current</div>
+<div class="value">{{ Ir_mag }} <span class="unit">A</span></div>
+</div>
+
+<div class="card">
+<div class="label">Voltage Regulation</div>
+<div class="value">{{ regulation }} <span class="unit">%</span></div>
+</div>
+
+<div class="card">
+<div class="label">Power Loss</div>
+<div class="value">{{ P_loss_MW }} <span class="unit">MW</span></div>
+</div>
+
+<div class="card">
+<div class="label">Efficiency</div>
+<div class="value">{{ efficiency }} <span class="unit">%</span></div>
+</div>
+
+<div class="card">
+<div class="label">Charging Current</div>
+<div class="value">{{ Ic }} <span class="unit">A</span></div>
+</div>
+
+<div class="card">
+<div class="label">Surge Impedance</div>
+<div class="value">{{ Zs }} <span class="unit">Ω</span></div>
+</div>
+
+<div class="card">
+<div class="label">SIL</div>
+<div class="value">{{ SIL_MW }} <span class="unit">MW</span></div>
+</div>
+
+</div>
+
+<div class="center">
+<button class="back-btn" onclick="history.back()">
+⬅ Back to Inputs
+</button>
+</div>
+
+
+
+
+
+</div>
+
+</body>
+</html>
+
